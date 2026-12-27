@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <script src="auth.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="style.css">
+    <title>UNNATI AI</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#eb5e28">
+</head>
+<body>
+    <header class="app-header"><a href="index.html" class="back-link">← Wapas</a><h2>Mera Profile</h2></header>
+    <main class="container">
+        <form class="guide-card" id="profile-form" name="users" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="users">
+            <input type="hidden" name="username" id="username">
+            <label for="name">Aapka Naam</label><input type="text" id="name" name="name" placeholder="Naam">
+            <label for="phone">Contact Number</label><input type="tel" id="phone" name="phone" placeholder="10 ank ka mobile number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+            <label for="business">Business</label><input type="text" id="business" name="business" placeholder="Saree Weaving">
+            <label for="seeking">Kya chahiye</label>
+            <select id="seeking" name="seeking">
+                <option>Loan for machines</option>
+                <option>New market ideas</option>
+                <option>Raw material sasta kahan milega</option>
+                <option>Online bechna seekhna</option>
+                <option>Sarkari yojana ki jaankari</option>
+                <option>Digital payment seekhna</option>
+                <option>Delivery aur transport</option>
+                <option>Bachat aur hisaab</option>
+                <option>Kuch aur</option>
+            </select>
+            <label><input type="checkbox" id="consent" name="consent" style="width:auto;"> Meri details (username, naam, contact number, business, zaroorat) app banane wale ko bheji jayein</label>
+            <button type="submit" class="tts-btn">SAVE PROFILE</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNNATI AI - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#eb5e28">
+    <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+    <main class="container">
+        <div class="guide-card" style="text-align:center; margin-top:60px;">
+            <div class="logo">UNNATI <span>AI</span></div>
+            <p>App use karne ke liye login karein</p>
+            <button class="tts-btn" id="login-btn">Login / Sign Up</button>
+            <p id="msg"></p>
+        </div>
+    </main>
+    <script>
+        const msg = document.getElementById("msg");
+
+        async function enter() {
+            try {
+                const user = await puter.auth.getUser();
+                localStorage.setItem("username", user.username);
+            } catch (e) {}
+            localStorage.setItem("loggedIn", "yes");
+            location.replace(localStorage.getItem("profile") ? "index.html" : "profile.html");
+        }
+
+        // Pehle se Puter mein login hai to seedha andar
+        if (window.puter && puter.auth.isSignedIn()) enter();
+
+        document.getElementById("login-btn").onclick = async () => {
+            if (!window.puter) {
+                msg.textContent = "Internet check karke page dobara kholein.";
+                return;
+            }
+            try {
+                await puter.auth.signIn();
+                if (puter.auth.isSignedIn()) enter();
+            } catch (e) {
+                msg.textContent = "Login nahi ho paya. Dobara koshish karein.";
+            }
+        };
+
+        if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+    </script>
+</body>
+</html>

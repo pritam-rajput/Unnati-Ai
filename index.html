@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <script src="auth.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNNATI AI - Personal Assistant</title>
+    <script src="https://js.puter.com/v2/"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#eb5e28">
+</head>
+<body>
+
+    <header class="main-nav anim-fade-down">
+        <div class="logo">UNNATI <span>AI</span></div>
+        <label class="lang-pill" for="speech-language">Voice: 
+            <select id="speech-language" aria-label="Choose the language you will speak">
+                <option value="hi-IN">Hindi</option>
+                <option value="en-IN">English</option>
+            </select>
+        </label>
+    </header>
+
+    <main class="container">
+        <section class="hero-card anim-slide-up">
+            <div class="profile-meta">
+                <div class="avatar-glow">U</div>
+                <div>
+                    <h2 id="greeting">Namaste</h2>
+                    <p>UNNATI AI • Aapka Smart AI</p>
+                </div>
+            </div>
+            <a href="profile.html" class="edit-btn-minimal">Profile Settings</a>
+            <button type="button" class="tts-btn" onclick="logout()">Logout</button>
+        </section>
+
+        <section class="voice-box anim-fade-in">
+            <div class="mic-shell">
+                <div id="pulse-bg" class="pulse-ring"></div>
+                <button class="mic-trigger" id="start-btn">🎤</button>
+            </div>
+            <h3 id="status-text" class="pulse-text">Boliye, hum sun rahe hain...</h3>
+            
+            <div id="transcription-box" class="live-transcription hidden">
+                <span id="interim-text" style="color: #999;"></span>
+                <span id="final-text"></span>
+            </div>
+        </section>
+
+        <section id="ai-response-container" class="ai-glass-card hidden">
+            <div class="ai-header">
+                <span class="sparkle">✨ UNNATI AI • RESPONSE</span>
+            </div>
+            <div id="ai-text-output" class="ai-body"></div>
+            <div class="audio-controls">
+                <button onclick="togglePlayPause()" id="play-pause-btn" class="ctrl-btn main-btn">⏸ Pause</button>
+                <button onclick="replaySpeech()" class="ctrl-btn secondary-btn">🔄 Replay</button>
+            </div>
+        </section>
+
+        <h4 class="section-title anim-fade-in">Mandi Bhav (Udaharan)</h4>
+        <div class="mandi-strip anim-slide-up">
+            <div class="mandi-item up"><span>Cotton</span> <strong>₹7,200</strong> <small>▲</small></div>
+            <div class="mandi-item down"><span>Silk</span> <strong>₹4,500</strong> <small>▼</small></div>
+            <div class="mandi-item"><span>Wheat</span> <strong>₹2,400</strong> <small>—</small></div>
+        </div>
+
+        <h4 class="section-title anim-fade-in">Mukhya Sevayein</h4>
+        <div class="action-grid">
+            <a href="loans.html" class="action-card g-loans anim-pop">
+                <div class="card-icon">🏦</div>
+                <span>Loans & Schemes</span>
+            </a>
+            <a href="expansion.html" class="action-card g-growth anim-pop">
+                <div class="card-icon">🚀</div>
+                <span>Business Growth</span>
+            </a>
+            <a href="advertise.html" class="action-card g-ads anim-pop">
+                <div class="card-icon">📢</div>
+                <span>Digital Ads</span>
+            </a>
+            <a href="savings.html" class="action-card g-save anim-pop">
+                <div class="card-icon">💰</div>
+                <span>Bachat Tips</span>
+            </a>
+            <a href="legal.html" class="action-card g-loans anim-pop">
+                <div class="card-icon">📄</div>
+                <span>Sarkari Kagaz</span>
+            </a>
+            <a href="transport.html" class="action-card g-growth anim-pop">
+                <div class="card-icon">🚚</div>
+                <span>Gadi aur Delivery</span>
+            </a>
+            <a href="digital-pay.html" class="action-card g-ads anim-pop">
+                <div class="card-icon">📱</div>
+                <span>Online Payment</span>
+            </a>
+            <a href="raw-material.html" class="action-card g-save anim-pop">
+                <div class="card-icon">🧵</div>
+                <span>Raw Material</span>
+            </a>
+        </div>
+
+        <h4 class="section-title anim-fade-in">Safalta ki Kahani (Udaharan)</h4>
+        <div class="story-card anim-slide-up">
+            <p>"Unnati AI ne mujhe apne business ki planning mein madad ki. Aaj meri dukan badi ho gayi hai!"</p>
+            <strong>- Savita, Sitapur</strong>
+        </div>
+
+    </main>
+
+    <footer class="modern-footer anim-fade-in">
+        <div class="footer-grid">
+            <div><strong>Sarkari Madad</strong><p>Zila Udyog Kendra se sampark karein</p></div>
+            <div><strong>Community</strong><p>Samuh se judein</p></div>
+        </div>
+        <p class="copyright">© 2026 UNNATI AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
